@@ -21,50 +21,43 @@
 
             <ul class="navbar-nav">
                 <li class="nav-item active">
-                    <a class="nav-link" href="{{ url('/') }}">
-                        Home <span class="sr-only">(current)</span>
-                    </a>
+                    <a class="nav-link" href="{{ url('/') }}">Home</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('add_shop') }}">
-                        Shop
-                    </a>
+                    <a class="nav-link" href="{{ url('add_shop') }}">Shop</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('why') }}">
-                        Why Us
-                    </a>
+                    <a class="nav-link" href="{{ url('why') }}">Why Us</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('testimonial') }}">
-                        Testimonial
-                    </a>
+                    <a class="nav-link" href="{{ url('testimonial') }}">Testimonial</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('add_contact') }}">
-                        Contact Us
-                    </a>
+                    <a class="nav-link" href="{{ url('add_contact') }}">Contact Us</a>
                 </li>
             </ul>
 
             <div class="user_option">
 
-                {{-- Authentication Logic Start --}}
+                @if(\Illuminate\Support\Facades\Auth::check())
 
-                @auth
+                    @php
+                        $user = \Illuminate\Support\Facades\Auth::user();
+                        $cartItems = $count ?? 0;
+                    @endphp
 
                     <a href="{{ route('dashboard') }}">
-                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <i class="fa fa-user"></i>
                         <span>Profile</span>
                     </a>
 
                     <a href="{{ url('add_cart') }}">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        <span>({{ $count ?? 0 }})</span>
+                        <span>({{ $cartItems }})</span>
                     </a>
 
                     <a href="{{ url('my_order') }}">
@@ -74,34 +67,35 @@
                     <a href="{{ route('logout') }}"
                        onclick="event.preventDefault();
                        document.getElementById('logout-form').submit();">
-                        <i class="fa fa-sign-out" aria-hidden="true"></i>
+                        <i class="fa fa-sign-out"></i>
                         <span>Logout</span>
                     </a>
 
                     <form id="logout-form"
                           action="{{ route('logout') }}"
                           method="POST"
-                          class="d-none">
+                          style="display:none;">
                         @csrf
                     </form>
 
-                @else
+                @endif
+
+                @if(!\Illuminate\Support\Facades\Auth::check())
 
                     <a href="{{ route('login') }}">
-                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <i class="fa fa-user"></i>
                         <span>Login</span>
                     </a>
 
                     <a href="{{ route('register') }}">
-                        <i class="fa fa-vcard" aria-hidden="true"></i>
+                        <i class="fa fa-vcard"></i>
                         <span>Register</span>
                     </a>
 
-                @endauth
-
-                {{-- Authentication Logic End --}}
+                @endif
 
             </div>
         </div>
     </nav>
 </header>
+
